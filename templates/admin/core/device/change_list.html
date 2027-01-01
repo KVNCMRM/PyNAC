@@ -1,0 +1,76 @@
+{% extends "admin/change_list.html" %}
+{% load i18n admin_urls static %}
+
+{% block extrahead %}
+{{ block.super }}
+<style>
+    .quick-scan-container {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 24px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    }
+    .quick-scan-title {
+        font-weight: 700;
+        color: #fff;
+        font-size: 1.1rem;
+        margin-right: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .quick-scan-title i { color: #667eea; }
+    .quick-scan-input {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #fff;
+        padding: 8px 16px;
+        border-radius: 8px;
+        min-width: 250px;
+        transition: all 0.3s ease;
+    }
+    .quick-scan-input:focus {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: #667eea;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.25);
+    }
+    .quick-scan-btn {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: #fff;
+        border: none;
+        padding: 9px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .quick-scan-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+    .quick-scan-btn:active { transform: translateY(0); }
+</style>
+{% endblock %}
+
+{% block content_title %}
+    {{ block.super }}
+    <div class="quick-scan-container">
+        <div class="quick-scan-title">
+            <i class="fas fa-bolt"></i> {% trans "Quick WMI Scan" %}
+        </div>
+        <form action="{% url 'admin:core_device_manual_wmi_scan' %}" method="post" style="display: flex; gap: 10px; flex-grow: 1;">
+            {% csrf_token %}
+            <input type="text" name="target" placeholder="{% trans 'Enter IP or MAC address...' %}" class="quick-scan-input" required>
+            <button type="submit" class="quick-scan-btn">
+                <i class="fas fa-search"></i> {% trans "Scan & Detect" %}
+            </button>
+        </form>
+    </div>
+{% endblock %}

@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Django runtime data
+db.sqlite3
+media/
+staticfiles/
+
+# Secrets and local configuration
+.env
+.env.*
+config/switches.yaml
+
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store
+._*
+
+# Local agent tooling state
+.claude/
+.autoclaw/
+.cortex/
+.agent/
+.zencoder/
+.zenflow/
+.clawness/

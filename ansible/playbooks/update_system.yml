@@ -1,0 +1,28 @@
+---
+- name: PyNAC System Update
+  hosts: pynac_servers
+  become: yes
+  tasks:
+    - name: Fetch latest code from Git
+      git:
+        repo: 'https://github.com/example/pynac.git'
+        dest: /opt/pynac
+        version: main
+      tags: update_code
+
+    - name: Install dependencies
+      pip:
+        requirements: /opt/pynac/requirements.txt
+      tags: update_deps
+
+    - name: Run migrations
+      django_manage:
+        command: migrate
+        project_path: /opt/pynac
+      tags: migrate
+
+    - name: Restart PyNAC services
+      systemd:
+        name: pynac
+        state: restarted
+      tags: restart

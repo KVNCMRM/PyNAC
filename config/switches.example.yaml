@@ -1,0 +1,29 @@
+# PyNAC Bulk Switch Import (example)
+# Copy to config/switches.yaml (git-ignored) and replace the placeholders.
+# Never commit real hostnames, addresses or credentials.
+
+- name: CoreSwitch_Cisco
+  ip_address: 192.0.2.1
+  vendor: cisco_ios
+  credentials:
+    name: CiscoStandard
+    username: <username>
+    password: <password>
+    secret: <enable-secret>
+
+- name: OfficeSwitch_HP
+  ip_address: 192.0.2.2
+  vendor: hp_procurve
+  credentials:
+    name: HPStandard
+    username: <username>
+    password: <password>
+
+- name: WindowsAuth_Domain
+  ip_address: 192.0.2.3
+  vendor: generic
+  credentials:
+    name: AD_Service_Account
+    username: <service-account>
+    password: <password>
+    domain: <DOMAIN>
